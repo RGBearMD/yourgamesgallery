@@ -141,7 +141,7 @@ export default function App() {
       for (const p of PLATFORMS) if (store[p]) out[p] = { ...store[p], games: store[p].games.map(slim) };
       if (PLATFORMS.some((p) => out[p])) {
         localStorage.setItem(ACC_KEY, JSON.stringify(out));
-        navigator.storage?.persist?.().catch(() => {});
+        navigator.storage?.persist?.().catch(() => { });
       } else localStorage.removeItem(ACC_KEY);
       localStorage.removeItem(OLD_KEY);
     } catch { /* quota piena o storage disabilitato */ }
@@ -316,13 +316,13 @@ export default function App() {
             <section className="mx-auto mt-4 max-w-md text-center">
               <img src="/logo.webp" alt="YGG, Your Games Gallery" width="280" height="240" fetchPriority="high" decoding="async"
                 className="animate-float mx-auto h-auto w-56 drop-shadow-[0_14px_28px_rgba(167,139,250,0.28)]" />
-              <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight md:text-4xl">{t("hero.h2")}</h2>
-              <p className="mt-3 text-sm text-muted">{t("hero.p")}</p>
-              <p className="mb-5 mt-2 text-sm font-semibold text-fog/90">{t("hero.tagline")}</p>
+              <h2 className="mt-4 whitespace-pre-line text-3xl font-bold leading-tight tracking-tight md:text-4xl">{t("hero.h2")}</h2>
+              <p className="mt-3 text-left whitespace-pre-line text-sm text-muted">{t("hero.p")}</p>
+              <p className="mb-5 mt-2  text-md font-semibold text-fog/90">{t("hero.tagline")}</p>
 
               <div className="mb-6">
                 <button onClick={openDemo} className="w-full rounded-xl border-2 border-spark bg-spark/10 py-3 font-display text-base font-bold text-spark transition hover:bg-spark hover:text-ink">{t("demo.button")}</button>
-                <p className="mt-1.5 text-xs text-muted">{t("demo.sub")}</p>
+                <p className="mt-1.5 text-xs text-muted whitespace-pre-line">{t("demo.sub")}</p>
               </div>
 
               {saved.length > 0 && (

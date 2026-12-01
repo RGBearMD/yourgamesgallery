@@ -15,9 +15,9 @@ export default {
   "aria.shotsOf": "{title}, screenshot {i}",
   "aria.lightbox": "Screenshot {i} of {n}",
 
-  "hero.h2": "Your game library deserves more than a list",
-  "hero.p": "Browse your GOG and Steam games through covers, screenshots and multiple visual layouts. Rediscover your collection, one game at a time.",
-  "hero.tagline": "Fast, free, private and available on all your devices — even offline.",
+  "hero.h2": "YOUR GAME COLLECTION\nHAS NEVER LOOKED\nTHIS GOOD",
+  "hero.p": "Discover a whole new way to browse your GOG and Steam games. Beautiful covers, in-game screenshots and different views make exploring your collection a pleasure in itself.",
+  "hero.tagline": "FAST · FREE · PRIVATE · NO INSTALLATION",
 
   "libs.title": "Your saved libraries",
   "libs.open": "Open",
@@ -31,10 +31,10 @@ export default {
   "src.saved": "saved",
 
   "gog.placeholder": "Your GOG username",
-  "gog.import": "Import GOG library",
+  "gog.import": "EXPLORE YOUR COLLECTION",
   "importing": "Importing…",
   "steam.placeholder": "Profile link, profile name or SteamID",
-  "steam.show": "Show my library",
+  "steam.show": "EXPLORE YOUR COLLECTION",
   "steam.reading": "Reading…",
   "steam.note": "Requires “Game details” to be public on Steam (only for the import).",
   "epic.upload": "Upload your Epic library file",

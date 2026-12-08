@@ -1,16 +1,35 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "./Icons";
 import KofiButton from "./KofiButton";
 import LangToggle from "./LangToggle";
 import { useI18n } from "../i18n/context";
+import { canSaveCovers, countSavedCovers, saveCovers } from "../services/offlineCovers";
 
-export default function GameIndex({ games, isOpen, onClose, onPick, onDownload, onInstall, onHome }) {
+export default function GameIndex({ games, isOpen, onClose, onPick, onDownload, onInstall, onHome, library = [] }) {
   const { t, locale } = useI18n();
   const [q, setQ] = useState("");
   const sorted = useMemo(() => {
     const collator = new Intl.Collator(locale, { sensitivity: "base", numeric: true });
     return [...games].sort((a, b) => collator.compare(a.title, b.title)); // ordine alfabetico
   }, [games, locale]);
+  // Copertine offline: null = non ancora calcolato; { saved, total } oppure avanzamento durante il salvataggio
+  const [covers, setCovers] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const abort = useRef(null);
+  useEffect(() => {
+    if (!isOpen || busy || !canSaveCovers()) return;
+    let off = false;
+    countSavedCovers(library).then((c) => { if (!off) setCovers(c); }).catch(() => {});
+    return () => { off = true; };
+  }, [isOpen, library, busy]);
+  useEffect(() => () => abort.current?.abort(), []);
+  const saveAll = async () => {
+    if (busy) { abort.current?.abort(); return; } // secondo tocco = annulla
+    abort.current = new AbortController();
+    setBusy(true);
+    try { await saveCovers(library, (p) => setCovers({ saved: p.done, total: p.total, failed: p.failed }), abort.current.signal); }
+    finally { setBusy(false); }
+  };
   if (!isOpen) return null;
   const list = sorted.filter((g) => g.title.toLowerCase().includes(q.trim().toLowerCase()));
 
@@ -38,6 +57,12 @@ export default function GameIndex({ games, isOpen, onClose, onPick, onDownload, 
           <button onClick={onDownload} className="flex w-full items-center justify-center gap-2 rounded-lg bg-raised py-2.5 text-xs font-semibold hover:bg-line">
             <Icon name="download" className="size-4" /> {t("index.download")}
           </button>
+          {canSaveCovers() && covers && covers.total > 0 && (
+            <button onClick={saveAll} className="flex w-full items-center justify-center gap-2 rounded-lg bg-raised py-2.5 text-xs font-semibold hover:bg-line">
+              <Icon name="image" className="size-4" />
+              {busy ? t("index.coversBusy", { i: covers.saved, n: covers.total }) : covers.saved >= covers.total ? t("index.coversDone", { n: covers.total }) : t("index.covers")}
+            </button>
+          )}
           <KofiButton compact />
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-3">

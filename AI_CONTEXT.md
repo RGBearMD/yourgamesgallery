@@ -2,7 +2,7 @@
 
 Leggi questo file **prima** di toccare il codice: descrive cosa fa l'app, com'è fatta, cosa è già stato risolto (e perché), cosa NON è stato verificato e le regole per lavorarci.
 
-- **Sito online:** https://yourgamesgallery.netlify.app/ · **Lingua:** l'utente parla italiano, rispondi in italiano.
+- **Sito online:** https://www.yourgamesgallery.com/ · **Lingua:** l'utente parla italiano, rispondi in italiano.
 - **Scopo (parole dell'autore):** dare una **panoramica immediata dei giochi mostrando già anche gli screenshot**, così una persona si fa un'idea di com'è ogni gioco. Le librerie di solito mostrano solo le copertine, ed è limitante. Tono: «un bellissimo museo digitale della propria collezione». Pensata per **mobile**, installabile (PWA, Android).
 - **Creatore:** Massimo D'Ambrogio (titolare nella pagina privacy; manca ancora l'email in `src/privacyConfig.js`).
 - **Logo:** `public/logo.webp` (home, con animazione di fluttuazione), `logo-sm.webp` (header), icone app/favicon/og derivate dal file originale dell'utente (`YGGLogoDef1_0.png`, ripulito dalle sbavature).
@@ -140,6 +140,7 @@ server/functions.js · index.js   adattatore che esegue le funzioni fuori da Net
 - **Giro 17 (demo ampliata):** 24 giochi demo (id `demo-1…24`, file `public/demo/NN-cover.webp` + `NN-1…6.webp`). I giochi 13–24 hanno copertine 848×1264 (2:3, ridotte a 600px) e fogli 2×3 ritagliati a 640×360; per i fogli 20 e 23 (scene scure) la griglia si rileva con deviazione standard bassa invece della soglia di luminosità. La copertina 19 ha il titolo disegnato. Timeline: 2–3 giochi per anno 2016–2025. Versione `3.3.0`.
 - **Giro 18 (swipe mobile):** `useFlow` ora usa `touch-action: none` (+ `[&_*]:touch-none` sui contenitori di Cover Flow/Split): con `pan-y` il browser mobile poteva iniziare lo scroll verticale e mandare `pointercancel`, perdendo il gesto. `Lightbox.jsx`: swipe orizzontale (>40px) = screenshot precedente/successivo, il click dopo lo swipe non chiude. Versione `3.3.1`.
 - **Giro 19 (copertine offline):** pulsante «Salva copertine offline» nel menu ☰ (`GameIndex`, prop `library`). `src/services/offlineCovers.js` scarica UNA copertina per gioco (560px GOG, 420px le altre) nella Cache Storage `ygg-covers` (4 alla volta, annullabile). `public/sw.js`: `/.netlify/functions/img` va prima alla cache `ygg-covers` e, senza rete, a una copia salvata della stessa immagine di qualsiasi larghezza; la cache non viene cancellata a ogni build (lo fa il pulsante «Cancella tutto» della Privacy). Demo esclusa. Gli screenshot NON sono salvati. Versione `3.4.0`.
+- **Giro 20 (SEO):** `index.html` con robots, canonical, og:site_name/locale alternate, Twitter title/description/image, JSON-LD `WebApplication`, `<noscript>` con testo IT+EN; `public/robots.txt` e `public/sitemap.xml` (dominio `www.yourgamesgallery.com`: se cambia, aggiornarlo in tutti e 4 i file). Niente Next.js: è una SPA con pagine `#hash`. Niente hreflang (la lingua si cambia lato client, stesso URL). Versione `3.4.1`.
 
 ## 5. Convenzioni di design
 

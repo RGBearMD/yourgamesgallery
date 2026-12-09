@@ -11,20 +11,50 @@
     <title>YGG · Your Games Gallery</title>
     <meta name="description" content="Le librerie GOG e Steam mostrano solo le copertine: YGG aggiunge gli screenshot, per una panoramica immediata dei tuoi giochi." />
     <meta name="author" content="Massimo D'Ambrogio" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.yourgamesgallery.com/" />
     <!-- Anteprima quando il link viene condiviso (WhatsApp, Telegram, social). Se cambi dominio, aggiorna gli indirizzi. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="it_IT" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="YGG · Your Games Gallery" />
     <meta property="og:title" content="YGG · Your Games Gallery" />
     <meta property="og:description" content="Le tue librerie GOG e Steam con gli screenshot di ogni gioco, per una panoramica immediata." />
-    <meta property="og:url" content="https://yourgamesgallery.netlify.app/" />
-    <meta property="og:image" content="https://yourgamesgallery.netlify.app/og.jpg" />
+    <meta property="og:url" content="https://www.yourgamesgallery.com/" />
+    <meta property="og:image" content="https://www.yourgamesgallery.com/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="YGG · Your Games Gallery" />
+    <meta name="twitter:description" content="Le tue librerie GOG e Steam con gli screenshot di ogni gioco, per una panoramica immediata." />
+    <meta name="twitter:image" content="https://www.yourgamesgallery.com/og.jpg" />
+    <!-- Dati strutturati per i motori di ricerca -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "YGG · Your Games Gallery",
+        "alternateName": "Your Games Gallery",
+        "url": "https://www.yourgamesgallery.com/",
+        "description": "Sfoglia le tue librerie GOG, Steam ed Epic con copertine e screenshot: strip, griglia, Cover Flow, Split e Timeline. Gratuita, riservata, funziona anche offline.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "inLanguage": ["it", "en"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "image": "https://www.yourgamesgallery.com/og.jpg",
+        "author": { "@type": "Person", "name": "Massimo D'Ambrogio" }
+      }
+    </script>
     <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>YGG · Your Games Gallery</h1>
+      <p>Sfoglia i tuoi giochi GOG e Steam tra copertine, screenshot e diverse modalità di visualizzazione: strip, griglia, Cover Flow, Split e Timeline. Gratuita, riservata, funziona anche offline. Serve JavaScript.</p>
+      <p>Browse your GOG and Steam games through covers, screenshots and multiple visual layouts. Free, private, works offline. JavaScript is required.</p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

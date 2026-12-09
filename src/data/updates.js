@@ -1,6 +1,7 @@
 // Cronologia degli aggiornamenti mostrata nella pagina «#updates». Per aggiungere una versione: nuovo oggetto in CIMA,
 // data in formato ISO (aaaa-mm-gg), voci in italiano (sono le note di rilascio). La pagina le ordina dalla più recente.
 export const UPDATES = [
+  { date: "2026-12-09", items: ["nuovo dominio www.yourgamesgallery.com (canonical, anteprime social, sitemap)", "migliorati SEO e metadati (canonical, dati strutturati, robots.txt, sitemap)"] },
   { date: "2026-12-08", items: ["nuovo pulsante «Salva copertine offline» nel menu: le copertine restano visibili anche senza rete"] },
   { date: "2026-11-26", items: ["fix swipe su mobile in Cover Flow e Split; swipe tra gli screenshot nella galleria", "demo ampliata a 24 giochi (più titoli nello stesso anno in Timeline)", "nuova modalità Demo: libreria di esempio per provare il sito senza inserire dati", "Cover Flow e Split: la pagina riparte dall'inizio", "pulsante Togli filtri"] },
   // (le date più vecchie restano qui sotto: la pagina le ordina comunque dalla più recente)
